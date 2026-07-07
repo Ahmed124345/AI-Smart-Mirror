@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat - AI Life Assistant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <button class="hamburger">☰</button>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🪞 Mirror AI</div>
+      <div class="sidebar-subtitle">Your Digital Assistant</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <a href="./dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="./chat.html" class="nav-item active">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">AI Chat</span>
+        </a>
+        <a href="./friends.html" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Friends</span>
+        </a>
+        <a href="./todo.html" class="nav-item">
+          <span class="nav-icon">✅</span>
+          <span class="nav-label">To-Do List</span>
+        </a>
+        <a href="./budget.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Budget</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">User Name</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+      <button class="theme-toggle">🌙 Theme</button>
+      <button class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div>
+          <div class="greeting">Good morning, User! ☀️</div>
+          <div class="date-time">Loading...</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Notifications">🔔</button>
+          <button class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start;">
+        <!-- Chat Section -->
+        <div>
+          <div class="section">
+            <div class="section-title">AI Assistant Chat</div>
+
+            <!-- Chat Box -->
+            <div class="card" style="padding: 0; min-height: 500px; display: flex; flex-direction: column;">
+              <div class="chat-messages" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;">
+                <div class="message ai-message animate-in">
+                  <span>👋 Hello! I'm your AI Assistant. I can help you write, edit, and refine emails, or answer any questions. How can I assist you today?</span>
+                </div>
+              </div>
+
+              <!-- Command Chips -->
+              <div class="command-chips" style="padding: 0 20px 15px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="command-chip" style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); color: var(--accent-primary); padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; transition: var(--transition);">Write an email</button>
+                <button class="command-chip" style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); color: var(--accent-primary); padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; transition: var(--transition);">Make professional</button>
+                <button class="command-chip" style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); color: var(--accent-primary); padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; transition: var(--transition);">Get summary</button>
+              </div>
+
+              <!-- Input Area -->
+              <div style="padding: 20px; border-top: 1px solid rgba(102, 126, 234, 0.1);">
+                <div style="display: flex; gap: 10px;">
+                  <textarea class="message-input" placeholder="Ask me anything or describe what you need..." style="flex: 1; border-radius: 8px;"></textarea>
+                  <button class="btn btn-primary send-btn" style="align-self: flex-end; padding: 12px 24px; border-radius: 8px;">
+                    <span>Send</span>
+                    <span style="font-size: 16px;">→</span>
+                  </button>
+                </div>
+                <button class="clear-chat-btn" style="background: rgba(244, 67, 54, 0.1); color: var(--danger); border: none; padding: 8px 16px; border-radius: 6px; margin-top: 10px; cursor: pointer; font-size: 12px;">Clear Chat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Editor Section -->
+        <div>
+          <div class="section">
+            <div class="section-title">Email Editor</div>
+
+            <!-- Email Draft -->
+            <div class="card">
+              <label style="display: block; margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Draft Email</label>
+              <textarea class="email-draft-content" placeholder="Your email draft will appear here..." style="width: 100%; min-height: 300px; padding: 12px; background: rgba(15, 15, 25, 0.9); border: 1px solid rgba(102, 126, 234, 0.2); border-radius: 8px; color: var(--text-primary); resize: vertical;"></textarea>
+
+              <!-- Email Editor Buttons -->
+              <div style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px;">
+                <button class="btn btn-secondary btn-small make-professional-btn" style="width: 100%;">Polish ✨</button>
+                <button class="btn btn-secondary btn-small shorten-btn" style="width: 100%;">Shorten 📝</button>
+                <button class="btn btn-secondary btn-small expand-btn" style="width: 100%;">Expand 📖</button>
+                <button class="btn btn-primary btn-small send-email-btn" style="width: 100%;">Send Email 📧</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Modal -->
+      <div id="emailModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="modal-title">Send Email</div>
+            <button class="modal-close">×</button>
+          </div>
+
+          <div class="form-group">
+            <label for="emailTo">To:</label>
+            <input type="email" id="emailTo" placeholder="recipient@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="emailSubject">Subject:</label>
+            <input type="text" id="emailSubject" placeholder="Email subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="emailBody">Message:</label>
+            <textarea id="emailBody" placeholder="Email body" required style="min-height: 150px;"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary modal-send-btn" style="flex: 1;">Send Email</button>
+            <button class="btn btn-secondary" style="flex: 1; border-color: var(--text-secondary); color: var(--text-secondary);" onclick="document.querySelector('#emailModal').classList.remove('show')">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .message {
+          display: flex;
+          padding: 12px 16px;
+          border-radius: 8px;
+          max-width: 80%;
+          word-wrap: break-word;
+        }
+
+        .user-message {
+          background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+          border: 1px solid rgba(102, 126, 234, 0.3);
+          align-self: flex-end;
+          color: var(--text-primary);
+          margin-left: auto;
+        }
+
+        .ai-message {
+          background: rgba(102, 126, 234, 0.1);
+          border: 1px solid rgba(102, 126, 234, 0.2);
+          align-self: flex-start;
+          color: var(--text-primary);
+        }
+
+        .chat-messages {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(102, 126, 234, 0.2) transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+          background: rgba(102, 126, 234, 0.2);
+          border-radius: 3px;
+        }
+
+        .command-chip:hover {
+          background: rgba(102, 126, 234, 0.2);
+          border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 1024px) {
+          .chat-messages {
+            max-height: 400px;
+          }
+
+          div[style*="grid-template-columns: 1fr 300px"] {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/chat.js"></script>
+</body>
+</html>

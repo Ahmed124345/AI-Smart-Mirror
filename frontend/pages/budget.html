@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker - AI Life Assistant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <button class="hamburger">☰</button>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🪞 Mirror AI</div>
+      <div class="sidebar-subtitle">Your Digital Assistant</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <a href="./dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="./chat.html" class="nav-item">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">AI Chat</span>
+        </a>
+        <a href="./friends.html" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Friends</span>
+        </a>
+        <a href="./todo.html" class="nav-item">
+          <span class="nav-icon">✅</span>
+          <span class="nav-label">To-Do List</span>
+        </a>
+        <a href="./budget.html" class="nav-item active">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Budget</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">User Name</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+      <button class="theme-toggle">🌙 Theme</button>
+      <button class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div>
+          <div class="greeting">Good morning, User! ☀️</div>
+          <div class="date-time">Loading...</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Notifications">🔔</button>
+          <button class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Budget Settings -->
+      <div class="section">
+        <div class="section-title">Monthly Budget</div>
+        <div class="card">
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: flex-end;">
+            <div>
+              <label for="currentBudgetInput" style="display: block; margin-bottom: 10px; font-weight: 600;">Set Monthly Budget Limit</label>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px;">
+                <div>
+                  <input type="number" id="currentBudgetInput" placeholder="5000" min="0" step="0.01" style="width: 100%;">
+                  <div style="margin-top: 5px; font-size: 13px; color: var(--text-secondary);">Current Budget: <span id="budgetLimitDisplay">$0.00</span></div>
+                </div>
+                <button class="btn btn-primary save-budget-btn">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget Overview -->
+      <div class="section">
+        <div class="section-title">Budget Overview</div>
+        <div class="card">
+          <div class="budget-info" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 20px;">
+            <div class="info-card">
+              <div class="info-label">Loading...</div>
+              <div class="info-value">-</div>
+            </div>
+          </div>
+          <div class="budget-progress">
+            <p class="text-muted text-center">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Section -->
+      <div style="display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start;">
+        <div class="section">
+          <div class="section-title">Spending by Category</div>
+          <div class="card">
+            <canvas id="spendingChart" style="max-height: 300px;"></canvas>
+          </div>
+        </div>
+
+        <!-- Add Expense Button -->
+        <div class="section">
+          <div style="margin-bottom: 20px;">
+            <button class="btn btn-primary add-expense-btn" style="width: 100%; padding: 15px; font-size: 16px;">+ Add Expense</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expenses List -->
+      <div class="section">
+        <div class="section-title">Recent Expenses</div>
+        <div class="expenses-list">
+          <p class="text-muted text-center">Loading expenses...</p>
+        </div>
+      </div>
+
+      <!-- Add/Edit Expense Modal -->
+      <div id="expenseModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="modal-title">Add New Expense</div>
+            <button class="modal-close">×</button>
+          </div>
+
+          <form id="expenseForm">
+            <div class="form-group">
+              <label for="expenseAmount">Amount ($):</label>
+              <input type="number" id="expenseAmount" placeholder="0.00" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseCategory">Category:</label>
+              <select id="expenseCategory" required>
+                <option value="">Select a category</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Travel">🚗 Travel</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Utilities">💡 Utilities</option>
+                <option value="Other">📦 Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseDescription">Description (Optional):</label>
+              <input type="text" id="expenseDescription" placeholder="What did you buy?">
+            </div>
+
+            <div class="form-group">
+              <label for="expenseDate">Date (Optional):</label>
+              <input type="date" id="expenseDate">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn btn-primary modal-submit-btn" style="flex: 1;">Add Expense</button>
+              <button type="button" class="btn btn-secondary" style="flex: 1; border-color: var(--text-secondary); color: var(--text-secondary);" onclick="closeModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <style>
+        .info-card {
+          padding: 15px;
+          background: rgba(15, 15, 25, 0.5);
+          border-radius: 8px;
+          text-align: center;
+        }
+
+        .info-label {
+          font-size: 13px;
+          color: var(--text-secondary);
+          text-transform: uppercase;
+          margin-bottom: 8px;
+        }
+
+        .info-value {
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--accent-primary);
+        }
+
+        .progress-text {
+          margin-top: 10px;
+          font-size: 13px;
+          color: var(--text-secondary);
+        }
+
+        .expense-item {
+          padding: 15px;
+        }
+
+        .expense-header {
+          gap: 15px;
+        }
+
+        .expense-info {
+          flex: 1;
+        }
+
+        .expense-description {
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+
+        .expense-meta {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+        }
+
+        .expense-amount {
+          font-size: 20px;
+          font-weight: 700;
+          color: var(--accent-primary);
+        }
+
+        .expense-actions {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+        }
+
+        @media (max-width: 1024px) {
+          div[style*="grid-template-columns: 1fr 300px"] {
+            grid-template-columns: 1fr;
+          }
+
+          .add-expense-btn {
+            margin-top: 0;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .expense-header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .expense-actions {
+            width: 100%;
+            justify-content: space-between;
+          }
+        }
+      </style>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/budget.js"></script>
+</body>
+</html>

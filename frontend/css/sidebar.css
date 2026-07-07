@@ -1,0 +1,337 @@
+/* ==================== SIDEBAR STYLES ==================== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: rgba(17, 17, 34, 0.98);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(102, 126, 234, 0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ==================== SIDEBAR HEADER ==================== */
+.sidebar-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.sidebar-logo {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+  font-size: 12px;
+  color: #b0b0b0;
+}
+
+/* ==================== NAVIGATION MENU ==================== */
+.sidebar-nav {
+  flex: 1;
+  margin-bottom: 30px;
+}
+
+.nav-group {
+  margin-bottom: 30px;
+}
+
+.nav-group-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #b0b0b0;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.nav-item:hover {
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+  border-left: 3px solid #667eea;
+  padding-left: 13px;
+}
+
+.nav-icon {
+  font-size: 18px;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  flex: 1;
+}
+
+/* ==================== SIDEBAR FOOTER ==================== */
+.sidebar-footer {
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+  padding-top: 20px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.user-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-status {
+  font-size: 12px;
+  color: #b0b0b0;
+}
+
+.theme-toggle {
+  width: 100%;
+  padding: 10px;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 8px;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+  margin-bottom: 10px;
+}
+
+.theme-toggle:hover {
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  border-radius: 8px;
+  color: #f44336;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background: rgba(244, 67, 54, 0.2);
+}
+
+/* ==================== HAMBURGER MENU ==================== */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 24px;
+  cursor: pointer;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+}
+
+.hamburger:hover {
+  color: #764ba2;
+}
+
+/* ==================== RESPONSIVE SIDEBAR ==================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 80px;
+  }
+
+  .nav-item {
+    padding: 12px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .nav-item.active {
+    border-left: 3px solid #667eea;
+    padding-left: 9px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .sidebar-footer {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .user-info,
+  .user-name,
+  .user-status {
+    display: none;
+  }
+
+  .theme-toggle,
+  .logout-btn {
+    font-size: 0;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+  }
+
+  .sidebar:hover {
+    width: 280px;
+  }
+
+  .sidebar:hover .nav-label {
+    display: block;
+  }
+
+  .sidebar:hover .sidebar-header {
+    display: block;
+  }
+
+  .sidebar:hover .user-info,
+  .sidebar:hover .user-name,
+  .sidebar:hover .user-status {
+    display: block;
+  }
+
+  .sidebar:hover .theme-toggle,
+  .sidebar:hover .logout-btn {
+    font-size: 13px;
+    padding: 10px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .sidebar {
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-header {
+    display: block;
+  }
+
+  .nav-label {
+    display: block;
+  }
+
+  .sidebar-footer {
+    flex-direction: row;
+  }
+
+  .user-info,
+  .user-name,
+  .user-status {
+    display: block;
+  }
+
+  .theme-toggle,
+  .logout-btn {
+    font-size: 13px;
+    padding: 10px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.3);
+}

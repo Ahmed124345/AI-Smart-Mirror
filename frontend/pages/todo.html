@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List - AI Life Assistant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <button class="hamburger">☰</button>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🪞 Mirror AI</div>
+      <div class="sidebar-subtitle">Your Digital Assistant</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <a href="./dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="./chat.html" class="nav-item">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">AI Chat</span>
+        </a>
+        <a href="./friends.html" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Friends</span>
+        </a>
+        <a href="./todo.html" class="nav-item active">
+          <span class="nav-icon">✅</span>
+          <span class="nav-label">To-Do List</span>
+        </a>
+        <a href="./budget.html" class="nav-item">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Budget</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">User Name</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+      <button class="theme-toggle">🌙 Theme</button>
+      <button class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div>
+          <div class="greeting">Good morning, User! ☀️</div>
+          <div class="date-time">Loading...</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Notifications">🔔</button>
+          <button class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Todo Section -->
+      <div class="section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+          <div class="section-title">Tasks</div>
+          <button class="btn btn-primary btn-small add-todo-btn">+ Add Task</button>
+        </div>
+
+        <!-- Task Stats -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="todo-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center;">
+            <div class="stat">
+              <div class="stat-label">Total</div>
+              <div class="stat-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="card" style="margin-bottom: 20px; padding: 15px; display: flex; gap: 10px;">
+          <button class="filter-btn btn btn-primary btn-small active" data-filter="all">All</button>
+          <button class="filter-btn btn btn-secondary btn-small" data-filter="active">Active</button>
+          <button class="filter-btn btn btn-secondary btn-small" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Todos List -->
+        <div class="todos-list">
+          <p class="text-muted text-center">Loading tasks...</p>
+        </div>
+      </div>
+
+      <!-- Add/Edit Todo Modal -->
+      <div id="todoModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="modal-title">Add New Task</div>
+            <button class="modal-close">×</button>
+          </div>
+
+          <form id="todoForm">
+            <div class="form-group">
+              <label for="todoTitle">Task Title:</label>
+              <input type="text" id="todoTitle" placeholder="Enter task description" required>
+            </div>
+
+            <div class="form-group">
+              <label for="todoPriority">Priority:</label>
+              <select id="todoPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="todoDueDate">Due Date (Optional):</label>
+              <input type="date" id="todoDueDate">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn btn-primary modal-submit-btn" style="flex: 1;">Save Task</button>
+              <button type="button" class="btn btn-secondary" style="flex: 1; border-color: var(--text-secondary); color: var(--text-secondary);" onclick="closeModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <style>
+        .stat {
+          text-align: center;
+          padding: 15px;
+          background: rgba(15, 15, 25, 0.5);
+          border-radius: 8px;
+        }
+
+        .stat-label {
+          font-size: 13px;
+          color: var(--text-secondary);
+          text-transform: uppercase;
+        }
+
+        .stat-value {
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--accent-primary);
+          margin-top: 8px;
+        }
+
+        .todo-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 15px;
+          transition: var(--transition);
+        }
+
+        .todo-item.completed {
+          opacity: 0.6;
+        }
+
+        .todo-checkbox {
+          margin-top: 2px;
+        }
+
+        .todo-checkbox input {
+          width: auto;
+          cursor: pointer;
+        }
+
+        .todo-content {
+          flex: 1;
+        }
+
+        .todo-title {
+          margin-bottom: 8px;
+          font-weight: 600;
+        }
+
+        .todo-meta {
+          align-items: center;
+        }
+
+        .todo-actions {
+          display: flex;
+          gap: 8px;
+        }
+
+        .filter-btn {
+          cursor: pointer;
+        }
+
+        .filter-btn.active {
+          background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+          color: white;
+        }
+
+        @media (max-width: 768px) {
+          .todo-item {
+            flex-direction: column;
+          }
+
+          .todo-actions {
+            width: 100%;
+            justify-content: flex-start;
+          }
+        }
+      </style>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/todo.js"></script>
+</body>
+</html>
